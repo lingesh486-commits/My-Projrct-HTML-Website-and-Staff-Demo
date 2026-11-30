@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Payments | Northbridge Staff</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <style>
+        .payments-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1.35fr) minmax(285px, 1fr);
+            gap: 18px;
+            align-items: start;
+        }
+
+        .payment-fields {
+            display: grid;
+            gap: 15px;
+        }
+
+        .payment-methods {
+            display: grid;
+            gap: 9px;
+            min-width: 0;
+            margin: 23px 0 0;
+            padding: 17px 0 0;
+            border: 0;
+            border-top: 1px solid var(--border);
+        }
+
+        .payment-methods legend {
+            float: left;
+            width: 100%;
+            margin-bottom: 10px;
+            color: var(--navy);
+            font-weight: 700;
+        }
+
+        .payment-methods legend + * { clear: both; }
+
+        .payment-method {
+            display: grid;
+            grid-template-columns: auto minmax(0, 1fr);
+            align-items: center;
+            gap: 11px;
+            padding: 12px 14px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .payment-method:has(input:checked) {
+            border-color: #7289a4;
+            background: var(--surface-blue);
+        }
+
+        .payment-method input[type="radio"] {
+            width: 17px;
+            min-width: 17px;
+            height: 17px;
+            min-height: 17px;
+            margin: 0;
+            padding: 0;
+            accent-color: var(--navy);
+        }
+
+        .payment-method strong, .payment-method small { display: block; }
+        .payment-method strong { color: var(--navy); }
+        .payment-method small { color: var(--muted); font-size: .89rem; font-weight: 400; }
+        .payment-summary { border-top: 3px solid var(--gold); }
+        .payment-summary p { color: var(--muted); }
+        .payment-summary h2 + p { margin-top: 5px; }
+        .payment-amounts { display: grid; gap: 10px; margin-top: 20px; }
+
+        .payment-amounts > div {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 5px 12px;
+        }
+
+        .payment-amounts dd { font-weight: 700; font-variant-numeric: tabular-nums; }
+        .payment-total { padding-top: 13px; border-top: 1px solid var(--border); color: var(--navy); font-weight: 700; }
+        .payment-total dd { font-size: 1.35rem; }
+        .payment-summary button { margin-top: 17px; }
+        .payment-summary button:disabled { opacity: 1; }
+        .payment-note { margin-top: 8px; font-size: .89rem; }
+
+        @media (max-width: 720px) {
+            .payments-layout { grid-template-columns: minmax(0, 1fr); }
+        }
+    </style>
+</head>
+<body class="portal-page static-preview">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="portal-shell">
+        <aside class="sidebar">
+            <a class="brand" href="index.html" aria-label="Northbridge Institute home">
+                <span class="brand-mark" aria-hidden="true"><span></span></span>
+                <span class="brand-name">NORTHBRIDGE <strong>INSTITUTE</strong></span>
+            </a>
+
+            <nav aria-label="Staff navigation">
+                <a href="staff-dashboard.html">Dashboard</a>
+                <a href="staff-students.html">Students</a>
+                <a href="staff-register.html">Register Student</a>
+                <a href="staff-courses.html">Courses</a>
+                <a href="staff-payments.html" aria-current="page">Payments</a>
+                <a href="staff-reports.html">Reports</a>
+                <a href="staff-messages.html">Contact Messages</a>
+            </nav>
+
+            <div class="logout-form">
+                <a class="button button-outline" href="login.html">Exit Demo</a>
+            </div>
+        </aside>
+
+        <main class="workspace" id="main-content">
+            <div class="workspace-inner">
+                <header class="workspace-heading">
+                    <h1>Payments</h1>
+                    <span class="staff-account">Design preview</span>
+                </header>
+
+                <div class="payments-layout">
+                    <section class="panel" aria-labelledby="payment-details-title">
+                        <div class="payment-fields">
+                            <h2 id="payment-details-title">Student Details</h2>
+                            <div class="field-grid">
+                                <label>Student ID
+                                    <input type="text" placeholder="e.g. ST-003" autocomplete="off" maxlength="24">
+                                </label>
+                                <label>Email address
+                                    <input type="email" placeholder="student@example.com" autocomplete="off" maxlength="254">
+                                </label>
+                            </div>
+                        </div>
+
+                        <fieldset class="payment-methods">
+                            <legend>Payment Method</legend>
+                            <label class="payment-method">
+                                <input type="radio" name="payment-method" value="card" checked>
+                                <span><strong>Card payment</strong><small>Debit or credit card</small></span>
+                            </label>
+                            <label class="payment-method">
+                                <input type="radio" name="payment-method" value="bank-transfer">
+                                <span><strong>Bank transfer</strong><small>Transfer through a bank</small></span>
+                            </label>
+                        </fieldset>
+                    </section>
+
+                    <aside class="panel payment-summary" aria-labelledby="payment-summary-title">
+                        <h2 id="payment-summary-title">Payment Summary</h2>
+                        <p>Web Development</p>
+
+                        <dl class="payment-amounts">
+                            <div><dt>Course fee</dt><dd>LKR 24,000</dd></div>
+                            <div><dt>Registration fee</dt><dd>LKR 1,000</dd></div>
+                            <div class="payment-total"><dt>Total due</dt><dd>LKR 25,000</dd></div>
+                        </dl>
+
+                        <button class="button button-gold full-width" type="button" disabled aria-describedby="payment-note">
+                            Continue to Payment
+                        </button>
+                        <p class="payment-note" id="payment-note">Sample fees. Payments are disabled in this preview.</p>
+                    </aside>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>
